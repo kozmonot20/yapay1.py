@@ -1,17 +1,17 @@
 # Kanka-AI
 
-**Kanka-AI**, Türkçe komut satırında çalışan, öğretilen soru-cevap çiftlerini kalıcı JSON hafızasında saklayan hafif bir asistandır. Sorulara yanıt bulmak için TF-IDF ile metinleri vektörlere dönüştürür ve Kosinüs Benzerliği kullanarak hafızadaki en yakın eşleşmeyi seçer. Üslubu, eğlenceli “siber sığınak / kanka” karakterini korur.
+**Kanka-AI** is a lightweight assistant that runs in a Turkish-language command line and stores taught question-and-answer pairs in persistent JSON memory. It vectorizes text using TF-IDF and uses cosine similarity to select the closest match in its memory. Its style retains the playful “cyber shelter / buddy” persona.
 
-## Özellikler
+## Features
 
-- Türkçe terminal arayüzü ve samimi asistan üslubu
-- `/öğret` komutuyla kalıcı soru-cevap hafızası oluşturma
-- `/kod-ekle` komutuyla kod parçalarını anahtar sözcükle saklama
-- TF-IDF ve Kosinüs Benzerliği ile benzer sorulara yanıt verme
-- `ai_hafiza.json` dosyasında yalnızca eğitim verilerini saklama
-- Tarih ve saati gösterme; Windows terminalinde isteğe bağlı yeşil renk
+- Turkish terminal interface and friendly assistant personality
+- Persistent question-and-answer memory created with the `/öğret` command
+- Store code snippets under keywords with the `/kod-ekle` command
+- Answer similar questions using TF-IDF and cosine similarity
+- Store training data only in the `ai_hafiza.json` file
+- Display the date and time; optional green text in the Windows terminal
 
-## Gereksinimler ve kurulum
+## Requirements and Installation
 
 - Python 3
 - scikit-learn
@@ -21,26 +21,26 @@ pip install scikit-learn
 python yapay.py
 ```
 
-## Komutlar
+## Commands
 
-| Komut | Açıklama | Örnek |
+| Command | Description | Example |
 |---|---|---|
-| `/öğret <soru> <cevap>` | Hafızaya soru-cevap çifti ekler. | `/öğret merhaba Merhaba kanka!` |
-| `/kod-ekle <anahtar> <kod>` | Kod parçasını bir anahtar sözcükle saklar. | `/kod-ekle selam print("Merhaba")` |
-| `saat` | Güncel tarih ve saati gösterir. | `saat` |
-| `kapat` | Asistanı kapatır. | `kapat` |
+| `/öğret <soru> <cevap>` | Adds a question-and-answer pair to memory. | `/öğret merhaba Merhaba kanka!` |
+| `/kod-ekle <anahtar> <kod>` | Stores a code snippet under a keyword. | `/kod-ekle selam print("Merhaba")` |
+| `saat` | Displays the current date and time. | `saat` |
+| `kapat` | Closes the assistant. | `kapat` |
 
-`exit` ve `quit` de kapatma komutu olarak kullanılabilir. Kayıtlar, betiğin bulunduğu klasördeki `ai_hafiza.json` dosyasına yazılır.
+`exit` and `quit` can also be used to exit. Entries are written to the `ai_hafiza.json` file in the same directory as the script.
 
-## Örnek kullanım
+## Example Usage
 
-Önce asistanı birkaç bilgiyle öğretin:
+First, teach the assistant a few facts:
 
 ```text
 👤 Utku: /öğret merkez nerede Toplanma noktası okul bahçesidir.
-🤖 Kanka-AI: Siber hafıza güncellendi! 'merkez' kaydedildi kanka!
+🤖 Kanka-AI: Cyber memory updated! 'merkez' has been saved, buddy!
 👤 Utku: merkez
-🤖 Kanka-AI: Toplanma noktası okul bahçesidir.
+🤖 Kanka-AI: The meeting point is the schoolyard.
 ```
 
-Benzer bir soru da hafızadaki eğitim sorularıyla karşılaştırılır. Yanıt bulunamazsa asistan siber sığınak üslubunda bir geri dönüş mesajı verir. `/kod-ekle` ile saklanan kodu da daha sonra anahtar kelimesini yazarak çağırabilirsiniz.
+Similar questions are also compared with the training questions in memory. If no answer is found, the assistant responds in its cyber-shelter style. You can also retrieve code stored with `/kod-ekle` later by entering its keyword.
